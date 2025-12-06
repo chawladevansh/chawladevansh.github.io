@@ -1,8 +1,17 @@
-// ===== Section Navigation =====
+// ===== Section Navigation (Desktop Only) =====
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('.content-section');
 
+function isMobile() {
+  return window.innerWidth <= 768;
+}
+
 function showSection(sectionId) {
+  // Skip section switching on mobile - show all sections
+  if (isMobile()) {
+    return;
+  }
+
   // Remove active class from all sections
   sections.forEach(section => {
     section.classList.remove('active');
@@ -31,6 +40,8 @@ navLinks.forEach(link => {
   // Only add event listener if it has a data-section attribute
   if (link.hasAttribute('data-section')) {
     link.addEventListener('click', (e) => {
+      if (isMobile()) return;  // Skip on mobile
+
       e.preventDefault();
       const sectionId = link.getAttribute('data-section');
       showSection(sectionId);
@@ -45,6 +56,8 @@ navLinks.forEach(link => {
 const logo = document.querySelector('.logo');
 if (logo) {
   logo.addEventListener('click', (e) => {
+    if (isMobile()) return;  // Skip on mobile
+
     e.preventDefault();
     showSection('home');
     history.pushState(null, null, '#home');
@@ -53,40 +66,55 @@ if (logo) {
 
 // Handle browser back/forward buttons
 window.addEventListener('popstate', () => {
+  if (isMobile()) return;  // Skip on mobile
+
   const hash = window.location.hash.slice(1) || 'home';
   showSection(hash);
 });
 
-// Show initial section based on URL hash
-const initialHash = window.location.hash.slice(1) || 'home';
-showSection(initialHash);
+// Show initial section based on URL hash (desktop only)
+if (!isMobile()) {
+  const initialHash = window.location.hash.slice(1) || 'home';
+  showSection(initialHash);
+}
 
-// ===== Contact Icons Mobile Repositioning =====
-function repositionContactIcons() {
-  const contactIcons = document.querySelector('.contact-icons');
-  const aboutSection = document.getElementById('about');
+// Contact icons are now part of the home section HTML
+// No repositioning needed - they stay in home section on all devices
 
-  if (window.innerWidth <= 768) {
-    // On mobile, move contact icons to the top of about section
-    if (aboutSection && contactIcons && !aboutSection.contains(contactIcons)) {
-      const aboutContainer = aboutSection.querySelector('.container');
-      if (aboutContainer) {
-        aboutContainer.insertBefore(contactIcons, aboutContainer.firstChild);
-      }
-    }
-  } else {
-    // On desktop, move it back to body
-    if (contactIcons && !document.body.contains(contactIcons)) {
-      document.body.appendChild(contactIcons);
-    } else if (contactIcons && contactIcons.parentElement !== document.body) {
-      document.body.appendChild(contactIcons);
-    }
+// ===== Scroll Indicator =====
+let scrollTimeout;
+let hasScrolled = false;
+
+function hideScrollIndicator() {
+  if (!hasScrolled) {
+    hasScrolled = true;
+    document.body.classList.add('scrolled');
   }
 }
 
-// Run on load and resize
-repositionContactIcons();
-window.addEventListener('resize', repositionContactIcons);
+// Hide scroll indicator on scroll (mobile only)
+if (window.innerWidth <= 768) {
+  window.addEventListener('scroll', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(hideScrollIndicator, 100);
+  }, {passive: true});
+
+  // Also hide on touch move
+  document.addEventListener('touchmove', () => {
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(hideScrollIndicator, 100);
+  }, {passive: true});
+}
+
+// Re-check on resize
+window.addEventListener('resize', () => {
+  if (window.innerWidth <= 768 && !hasScrolled) {
+    window.addEventListener('scroll', () => {
+      clearTimeout(scrollTimeout);
+      scrollTimeout = setTimeout(hideScrollIndicator, 100);
+    }, {passive: true});
+  }
+});
 
 // ===== Console Easter Egg =====
 console.log(
