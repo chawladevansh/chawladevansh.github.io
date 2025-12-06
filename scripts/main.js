@@ -26,16 +26,19 @@ function showSection(sectionId) {
   }
 }
 
-// Handle navigation clicks
+// Handle navigation clicks (exclude resume button)
 navLinks.forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    const sectionId = link.getAttribute('data-section');
-    showSection(sectionId);
+  // Only add event listener if it has a data-section attribute
+  if (link.hasAttribute('data-section')) {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const sectionId = link.getAttribute('data-section');
+      showSection(sectionId);
 
-    // Update URL hash without scrolling
-    history.pushState(null, null, `#${sectionId}`);
-  });
+      // Update URL hash without scrolling
+      history.pushState(null, null, `#${sectionId}`);
+    });
+  }
 });
 
 // Handle logo click
@@ -57,6 +60,33 @@ window.addEventListener('popstate', () => {
 // Show initial section based on URL hash
 const initialHash = window.location.hash.slice(1) || 'home';
 showSection(initialHash);
+
+// ===== Contact Icons Mobile Repositioning =====
+function repositionContactIcons() {
+  const contactIcons = document.querySelector('.contact-icons');
+  const aboutSection = document.getElementById('about');
+
+  if (window.innerWidth <= 768) {
+    // On mobile, move contact icons to the top of about section
+    if (aboutSection && contactIcons && !aboutSection.contains(contactIcons)) {
+      const aboutContainer = aboutSection.querySelector('.container');
+      if (aboutContainer) {
+        aboutContainer.insertBefore(contactIcons, aboutContainer.firstChild);
+      }
+    }
+  } else {
+    // On desktop, move it back to body
+    if (contactIcons && !document.body.contains(contactIcons)) {
+      document.body.appendChild(contactIcons);
+    } else if (contactIcons && contactIcons.parentElement !== document.body) {
+      document.body.appendChild(contactIcons);
+    }
+  }
+}
+
+// Run on load and resize
+repositionContactIcons();
+window.addEventListener('resize', repositionContactIcons);
 
 // ===== Console Easter Egg =====
 console.log(
