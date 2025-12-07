@@ -3,254 +3,167 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Devansh Chawla - Software Engineer Portfolio" />
-    <title>Devansh Chawla | Software Engineer</title>
+    <meta name="description" content="Devansh Chawla - Coming Soon" />
+    <title>Devansh Chawla</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+      :root {
+        --color-primary: #ff6b35;
+        --color-bg: #0a0a0a;
+        --color-text: #f5f5f5;
+        --color-text-light: #b8b8b8;
+        --color-border: #2a2a2a;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--color-text);
+        background-color: var(--color-bg);
+        background-image: 
+          radial-gradient(circle at 20% 30%, rgba(255, 107, 53, 0.05) 0%, transparent 50%),
+          radial-gradient(circle at 80% 70%, rgba(255, 107, 53, 0.03) 0%, transparent 50%);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 2rem;
+      }
+
+      .container {
+        max-width: 600px;
+        text-align: center;
+      }
+
+      h1 {
+        font-size: clamp(2.5rem, 8vw, 4rem);
+        font-weight: 400;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        margin-bottom: 1.5rem;
+        background: linear-gradient(135deg, var(--color-text) 0%, var(--color-primary) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .highlight {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      p {
+        font-size: clamp(1rem, 2.5vw, 1.25rem);
+        color: var(--color-text-light);
+        margin: 1.5rem 0;
+        line-height: 1.8;
+      }
+
+      .contact-icons {
+        display: flex;
+        gap: 1.5rem;
+        background: rgba(21, 21, 21, 0.8);
+        backdrop-filter: blur(10px);
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        border: 1px solid var(--color-border);
+        margin: 2.5rem auto 0;
+        width: fit-content;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        justify-content: center;
+      }
+
+      .contact-icon {
+        color: var(--color-text-light);
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: transparent;
+      }
+
+      .contact-icon:hover {
+        color: var(--color-primary);
+        background: rgba(255, 107, 53, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .contact-icon svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .contact-icons {
+          padding: 0.75rem 1.5rem;
+          gap: 1.25rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 1.5rem;
+        }
+
+        .contact-icons {
+          padding: 0.625rem 1.25rem;
+          gap: 1rem;
+        }
+
+        .contact-icon {
+          width: 36px;
+          height: 36px;
+        }
+
+        .contact-icon svg {
+          width: 18px;
+          height: 18px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <!-- Navigation -->
-    <nav class="nav">
-      <div class="container">
-        <ul class="nav-links">
-          <li><a href="#home" class="nav-link" data-section="home">Home</a></li>
-          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-        </ul>
+    <div class="container">
+      <h1>Hi, I'm <span class="highlight">Devansh!</span></h1>
+      
+      <p>
+        I'm currently working on a sick portfolio website to showcase my work in aviation, autonomous systems, robotics, and real-time control. Stay tuned!
+      </p>
+      
+      <!-- Contact Icons -->
+      <div class="contact-icons">
+        <a href="mailto:devanshchawla116@gmail.com" class="contact-icon" aria-label="Email" title="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </a>
+        <a href="https://github.com/chawladevansh" class="contact-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+          </svg>
+        </a>
+        <a href="https://linkedin.com/in/devanshchawla/" class="contact-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect x="2" y="9" width="4" height="12"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
       </div>
-    </nav>
-
-    <!-- Main Content Container -->
-    <main class="main-content">
-      <!-- Home Section -->
-      <section id="home" class="content-section active">
-        <div class="container">
-          <h1 class="hero-title">
-            Hi, I'm <span class="highlight">Devansh!</span>
-          </h1>
-          <p class="hero-subtitle">Robotics & Flight Software Engineer</p>
-          <div class="specializations">
-            <span class="spec-item">Autonomous Systems</span>
-            <span class="spec-divider">•</span>
-            <span class="spec-item">Real-Time Control</span>
-            <span class="spec-divider">•</span>
-            <span class="spec-item">Embedded Software</span>
-          </div>
-          
-          <!-- Contact Icons -->
-          <div class="contact-icons">
-            <a href="mailto:devanshchawla116@gmail.com" class="contact-icon" aria-label="Email" title="Email">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
-                <polyline points="22,6 12,13 2,6"></polyline>
-              </svg>
-            </a>
-            <a href="https://github.com/chawladevansh" class="contact-icon" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-            </a>
-            <a href="https://linkedin.com/in/devanshchawla/" class="contact-icon" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <!-- About Section -->
-      <section id="about" class="content-section">
-        <div class="container">
-          <h2 class="section-title">About Me</h2>
-          
-          <!-- Skills Overview -->
-          <div class="skills-overview">
-            <div class="skills-tags">
-              <span class="skill-tag">ROS/ROS2</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">Embedded Systems</span>
-              <span class="skill-tag">Flight Control</span>
-              <span class="skill-tag">Computer Vision</span>
-              <span class="skill-tag">Sensor Fusion</span>
-              <span class="skill-tag">Path Planning</span>
-              <span class="skill-tag">MATLAB/Simulink</span>
-            </div>
-          </div>
-          
-          <!-- Work Experience -->
-          <div class="experience-section">
-            <h3 class="subsection-title">Work Experience</h3>
-            <div class="experience-timeline">
-              
-              <div class="experience-item">
-                <div class="company-logo">
-                  <img src="assets/images/formic-logo-white.svg" alt="Company 2" />
-                </div>
-                <div class="experience-content">
-                  <div class="experience-info">
-                    <h4>Junior Developer</h4>
-                    <p class="company-name">Previous Company</p>
-                    <p class="experience-date">Jun 2021 - Dec 2022</p>
-                  </div>
-                  <ul class="experience-points">
-                    <li>Built responsive user interfaces using React</li>
-                    <li>Implemented RESTful APIs and database designs</li>
-                    <li>Participated in code reviews and agile sprints</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="company-logo">
-                  <img src="assets/images/auvsi-member-logo.png" alt="Company 3" />
-                </div>
-                <div class="experience-content">
-                  <div class="experience-info">
-                    <h4>Software Development Intern</h4>
-                    <p class="company-name">Tech Company</p>
-                    <p class="experience-date">Jan 2021 - May 2021</p>
-                  </div>
-                  <ul class="experience-points">
-                    <li>Assisted in the development of mobile applications</li>
-                    <li>Wrote unit tests and improved code coverage</li>
-                    <li>Collaborated with senior developers on feature implementation</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="company-logo">
-                  <img src="assets/images/auvsi-member-logo.png" alt="Company 4" />
-                </div>
-                <div class="experience-content">
-                  <div class="experience-info">
-                    <h4>Research Assistant</h4>
-                    <p class="company-name">University Lab</p>
-                    <p class="experience-date">Sep 2020 - Dec 2020</p>
-                  </div>
-                  <ul class="experience-points">
-                    <li>Developed data analysis scripts using Python</li>
-                    <li>Conducted research on machine learning algorithms</li>
-                    <li>Presented findings at academic conferences</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="company-logo">
-                  <img src="assets/images/eaa-logo.png" alt="Company 5" />
-                </div>
-                <div class="experience-content">
-                  <div class="experience-info">
-                    <h4>Web Developer</h4>
-                    <p class="company-name">Startup Inc</p>
-                    <p class="experience-date">Jun 2020 - Aug 2020</p>
-                  </div>
-                  <ul class="experience-points">
-                    <li>Created landing pages and marketing websites</li>
-                    <li>Optimized website performance and SEO</li>
-                    <li>Integrated third-party APIs and services</li>
-                  </ul>
-                </div>
-              </div>
-
-              <div class="experience-item">
-                <div class="company-logo">
-                  <img src="assets/images/formic-logo-white.svg" alt="Company 6" />
-                </div>
-                <div class="experience-content">
-                  <div class="experience-info">
-                    <h4>IT Support Technician</h4>
-                    <p class="company-name">Local Business</p>
-                    <p class="experience-date">Jan 2020 - May 2020</p>
-                  </div>
-                  <ul class="experience-points">
-                    <li>Provided technical support to staff and customers</li>
-                    <li>Maintained computer systems and networks</li>
-                    <li>Troubleshot hardware and software issues</li>
-                  </ul>
-                </div>
-              </div>
-
-            </div>
-          </div>
-
-          <!-- Skills -->
-          <div class="skills-section">
-            <h3 class="subsection-title">Skills</h3>
-            <div class="skills-grid">
-              <div class="skill-item">
-                <h4>Frontend</h4>
-                <p>HTML, CSS, JavaScript, React, Vue</p>
-              </div>
-              <div class="skill-item">
-                <h4>Backend</h4>
-                <p>Node.js, Python, Java, Go</p>
-              </div>
-              <div class="skill-item">
-                <h4>Tools</h4>
-                <p>Git, Docker, AWS, CI/CD</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Projects Section -->
-      <section id="projects" class="content-section">
-        <div class="container">
-          <h2 class="section-title">Projects</h2>
-          <div class="projects-grid">
-            <a href="projects/project1.html" class="project-box">
-              <div class="project-thumbnail">
-                <img src="assets/images/sling-tsi.jpg" alt="Project 1" />
-              </div>
-              <h3>Project Name 1</h3>
-              <p>Brief description of your project and the technologies used.</p>
-            </a>
-            
-            <a href="projects/project2.html" class="project-box">
-              <div class="project-thumbnail">
-                <img src="assets/images/sling-tsi.jpg" alt="Project 2" />
-              </div>
-              <h3>Project Name 2</h3>
-              <p>Brief description of your project and the technologies used.</p>
-            </a>
-            
-            <a href="projects/project3.html" class="project-box">
-              <div class="project-thumbnail">
-                <img src="assets/images/sling-tsi.jpg" alt="Project 3" />
-              </div>
-              <h3>Project Name 3</h3>
-              <p>Brief description of your project and the technologies used.</p>
-            </a>
-            
-            <a href="projects/project4.html" class="project-box">
-              <div class="project-thumbnail">
-                <img src="assets/images/sling-tsi.jpg" alt="Project 4" />
-              </div>
-              <h3>Project Name 4</h3>
-              <p>Brief description of your project and the technologies used.</p>
-            </a>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Scroll Indicator (Mobile Only) -->
-    <div class="scroll-indicator">
-      <div class="scroll-icon">
-        <div class="scroll-wheel"></div>
-      </div>
-      <span class="scroll-text">Scroll</span>
     </div>
-
-    <script src="scripts/main.js"></script>
   </body>
 </html>
